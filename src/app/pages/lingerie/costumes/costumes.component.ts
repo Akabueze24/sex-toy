@@ -1,0 +1,10 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-costumes',
+  templateUrl: './costumes.component.html',
+  styleUrls: ['./costumes.component.css']
+})
+export class CostumesComponent {
+
+}

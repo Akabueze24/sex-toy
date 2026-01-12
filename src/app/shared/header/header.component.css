@@ -1,0 +1,235 @@
+body, .top-header, .navbar {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Search Bar */
+.search-bar {
+  max-width: 1000px;
+}
+
+.search-input {
+  border-radius: 0;
+  border: 1px solid #ccc;
+  padding: 10px 15px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.search-input:focus {
+  border-color: black; /* Lovehoney pink */
+  outline: none;
+}
+
+.search-btn {
+  color: rgb(102, 102, 252);
+  border: none;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-btn:hover {
+  color: white;
+  background-color: purple;
+}
+
+/* Account dropdown */
+.dropdown-menu {
+  border-radius: 0;
+  padding: 0;
+}
+
+.dropdown-item {
+  font-size: 0.8rem;
+  padding: 10px 20px;
+  color: blue;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dropdown-item:hover {
+  background-color: rgb(82, 82, 238);
+  color: white;
+}
+
+/* Cart icon */
+.cart-icon {
+  position: relative;
+  color: rgb(106, 106, 252);
+}
+
+.cart-count {
+  font-size: 0.7rem;
+  padding: 3px 6px;
+  border-radius: 50%;
+  position: absolute;
+  top: -8px;
+  right: -12px;
+}
+
+/* Navbar links */
+.navbar-nav .nav-link {
+  color: black;
+  font-size: 0.85rem;
+  padding: 0.5rem 1.5rem;
+  transition: color 0.3s, background-color 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-item.active > .nav-link {
+  color: rgb(200, 200, 207);
+  background-color: transparent;
+}
+
+/* Dropdown menu in navbar */
+.navbar-nav .dropdown-menu {
+  background-color: white;
+  border-radius: 0;
+}
+
+.navbar-nav .dropdown-item {
+  color: black
+}
+
+.navbar-nav .dropdown-item:hover {
+  background-color: rgb(212, 212, 216);
+  color: black;
+}
+
+/* ---- FIX: Keep all navbar items in a single row on large screens ---- */
+@media (min-width: 992px) {
+  .navbar-nav {
+    flex-wrap: nowrap;       /* Prevent wrapping */
+    overflow-x: auto;        /* Allow scroll if too wide */
+  }
+  .navbar-nav .nav-item {
+    white-space: nowrap;     /* Keep text on one line */
+  }
+  .navbar-nav .nav-link {
+    padding-left: 0.5rem;    /* Reduce padding for more space */
+    padding-right: 0.5rem;
+  }
+}
+
+/* === FIXED DROPDOWNS === */
+
+/* Make each dropdown parent a positioning context */
+.navbar .nav-item.dropdown {
+  position: relative;   /* ✅ instead of static */
+}
+
+/* Force dropdowns to appear directly under each nav item */
+.navbar .nav-item.dropdown > .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: auto;
+  margin-top: 0;
+  z-index: 2000;
+  display: none; /* hidden until hover */
+}
+
+/* Show on hover (desktop only) */
+@media (min-width: 992px) {
+  .navbar .nav-item.dropdown:hover > .dropdown-menu {
+    display: block;
+  }
+}
+
+/* Prevent clipping */
+.navbar,
+.navbar-nav {
+  overflow: visible !important;
+}
+/* Make header always visible when scrolling */
+.z-index{
+  position:sticky;      /* fixes it at the top */
+  top: 0;               /* stick to very top */
+  left: 0;
+  width: 100%;          /* full width */
+  z-index: 3000;        /* higher than dropdowns, sliders, etc. */
+  background-color: #fff; /* make sure it doesn’t go transparent */
+}
+
+
+/* ===== Base Header ===== */
+.top-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
+/* Search bar default */
+.search-bar {
+  max-width: 800px;
+  flex-grow: 1;
+  margin: 0 20px;
+  position: relative;
+}
+
+.search-input {
+  padding-right: 50px; /* space for search button */
+}
+
+/* Search button inside input */
+.search-btn {
+  position: absolute;
+  top: 38%;
+  right: 1px;
+  transform: translateY(-50%);
+  border-radius: 100%;
+  height: 40px;
+  width: 50px;
+  background-color: black;
+  border: none;
+  color: white;
+}
+
+/* ===== Responsive Behavior ===== */
+@media (max-width: 768px) {
+  /* Allow stacking on small screens */
+  .top-header .container {
+    flex-wrap: wrap;
+  }
+
+  /* Logo stays at the top-left */
+  .logo {
+    order: 1;
+    
+  }
+
+  /* User/cart icons + burger stay top-right */
+  .user-cart {
+    order: 2;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  /* Search bar goes below everything */
+  .search-bar {
+    order: 3;
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+
+
+
+/* Add arrow to dropdowns in mobile view */
+@media (max-width: 992px) {
+  .dropdown-toggle::after {
+    display: inline-block;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    content: "\25BC"; /* ▼ arrow icon */
+    font-size: 0.7rem;
+  }
+}
+
+
+
+
+
+

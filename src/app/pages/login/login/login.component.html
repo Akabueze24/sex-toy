@@ -1,0 +1,46 @@
+<div class="login">
+    <div class="container">
+        <div class="section-header">
+            <h3>User Registration & Login</h3>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec viverra at massa sit amet ultricies. Nullam consequat, mauris non interdum cursus
+            </p>
+        </div>
+        <div class="row">
+            <!-- Login Form -->
+            <div class="col-md-6">
+                <form action="" class= "" [formGroup]="loginModel" (ngSubmit)="onSubmit()" >
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="username">E-mail / Username</label>
+                            <input class="form-control" type="text" id="username" placeholder="First Name" name="username" formControlName="username">
+                            <span *ngIf="loginModel.get('username')?.touched && loginModel.get('username')?.invalid" style="color: red;">username or email required.</span>
+                            <span *ngIf="loginModel.get('username')?. invalid && loginModel.get('username')?.errors?.['minlength']" style="color: red;"> username cannot be less than 3</span>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="password">Password</label>
+                            <input class="form-control" type="password" id="password" placeholder="Password" name="password" formControlName="password">
+                            <span *ngIf="loginModel.get('password')?.touched && loginModel.get('password')?.invalid" style="color: red;">create password</span>
+                            <span *ngIf="loginModel.get('password')?.invalid && loginModel.get('password')?.errors?.['minlength']" style="color: red;">password must contain more than 6 characters.</span>
+
+
+                        </div>
+                        <div class="col-md-12">
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" class="custom-control-input" id="newaccount" name="signIn" formControlName="signIn">
+                                <label class="custom-control-label" for="newaccount">Keep me signed in</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <button type="submit" class="btn" [disabled]="loginModel.invalid">Submit</button>
+                        </div>
+                         <p *ngIf="registerSuccess" style="color: green;">{{registerSuccess}}</p>
+                        <!-- <p *ngIf="registerSuccess" style="color: green;">{{registerSuccess}}</p> -->
+                    </div>
+                </form>
+            </div>
+
+
+        </div>
+    </div>
+</div>

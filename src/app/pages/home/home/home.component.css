@@ -1,0 +1,118 @@
+.row {
+  margin-left: 0;
+  margin-right: 0;
+  
+  
+}
+
+.category-box {
+  position: relative;
+  display: block;  
+}
+
+.category-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.category-name {
+  position: absolute;
+  top: 50%;            /* vertical center */
+  left: 0;           /* a bit inside from the left edge */
+  transform: translateY(-50%); /* truly centered vertically */
+  color: black;
+  padding: 8px 14px;
+  font-size:x-large;
+  font-weight: 600;
+  border-radius: 4px;
+  text-align: left;
+}
+.feature{
+    background-color: pink;
+}
+
+
+.mytext{
+ text-align: center;
+ 
+}
+
+
+  .product-row {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.product-card {
+  flex: 1;
+  min-width: 200px;
+  /* border-radius: 10px; */
+  overflow: hidden;
+  text-align: center;
+  color: white;
+  position: relative;
+
+}
+
+.product-card img {
+  width: 100%;
+  height: 300px;
+  display: block;
+}
+
+.product-info {
+  padding: 15px;
+  background: #ff3366; /* fallback color */
+  height: 270px;
+  
+}
+
+.product-card.male-toy .product-info {
+  background-color: rgb(250, 6, 6);
+  
+  
+}
+
+.product-card.couple-toy .product-info {
+  background-color: #ffcc00;
+}
+
+.product-card.anal-toy .product-info {
+  background-color: #0077ff;
+}
+
+.product-card.advent-calendar .product-info {
+  background-color: #b30000;
+}
+
+.shop-button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background-color: white;
+  color: #ff3366;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.shop-button:hover {
+  opacity: 0.9;
+}
+
+
+
+  /* Optional: make row wrap on smaller screens */
+  @media (max-width: 800px) {
+    .product-row {
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+.col{
+  padding: 0;
+}
+

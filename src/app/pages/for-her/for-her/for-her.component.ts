@@ -1,0 +1,10 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-for-her',
+  templateUrl: './for-her.component.html',
+  styleUrls: ['./for-her.component.css']
+})
+export class ForHERComponent {
+
+}

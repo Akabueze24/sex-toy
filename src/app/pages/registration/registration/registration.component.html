@@ -1,0 +1,59 @@
+<!-- Registration Form -->
+<div class="login">
+    <div class="container">
+        <div class="section-header">
+            <h3>User Registration & Login</h3>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec viverra at massa sit amet ultricies.
+                Nullam consequat, mauris non interdum cursus
+            </p>
+        </div>
+        <div class="col-md-6">
+            <form class="register-form" [formGroup]="registrationModel" (ngSubmit)="onSubmit()">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="firstName">First Name</label>
+                        <input class="form-control" type="text" id="firstName" placeholder="First Name" name="firstName"
+                            formControlName="firstName">
+                        <span *ngIf="registrationModel.get('firstName')?. touched && registrationModel.get('firstName')?.invalid"
+                            style="color: red;"> first Name is a required field</span>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="lastName">Last Name</label>
+                        <input class="form-control" type="text" id="lastName" placeholder="Last Name" name="lastName"
+                            formControlName="lastName">
+                        <span *ngIf="registrationModel.get('lastName')?. touched && registrationModel.get('lastName')?.invalid"
+                            style="color: red;"> last Name is a required field</span>
+
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email">E-mail</label>
+                        <input class="form-control" type="email" id="email" placeholder="E-mail" name="email"
+                            formControlName="email">
+                        <span *ngIf="registrationModel.get('email')?. touched && registrationModel.get('email')?.errors"
+                            style="color: red;"> email is a required field</span>
+                        <span *ngIf="registrationModel.get('email')?.invalid && registrationModel.get('email')?.errors?.['email']"
+                            style="color: red;">Please input a valid email (e.g., example@gmail.com)</span>
+
+                    </div>
+                    <div class="col-md-6">
+                        <label for="mobile">Mobile No</label>
+                        <input class="form-control" type="text" id="mobile" placeholder="Mobile No" name="mobile"
+                            formControlName="mobile">
+                        <span *ngIf="registrationModel.get('mobile')?. touched && registrationModel.get('mobile')?.invalid"
+                            style="color: red;"> phone number is a required field</span>
+                        <span
+                            *ngIf="registrationModel.get('mobile')?. invalid && registrationModel.get('mobile')?.errors?.['minlength']"
+                            style="color: red;"> input your 12 digit number </span>
+
+
+                    </div>
+                    <div class="col-md-12">
+                        <button type="submit" class="btn" [disabled]="registrationModel.invalid">Submit</button>
+                    </div>
+                    <p *ngIf="registerSuccess" style="color: green;">{{registerSuccess}}</p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
